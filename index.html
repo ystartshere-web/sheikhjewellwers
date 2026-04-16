@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Sheikh Jewellers | Exquisite Elegance</title>
+  <!-- Favicon: a sleek diamond/jeweler icon (SVG data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23E8B923' d='M50 5L20 40L50 95L80 40L50 5z'/%3E%3Cpath fill='%23C99C2A' d='M50 5L20 40L50 50L80 40L50 5z'/%3E%3Cpath fill='%23F5D742' d='M50 50L20 40L50 95L80 40L50 50z'/%3E%3Ccircle cx='50' cy='48' r='6' fill='%23fff'/%3E%3C/svg%3E">
+  <meta name="description" content="Sheikh Jewellers - finest diamond, gold, and gemstone jewelry. Timeless designs for every occasion. Order your dream piece today.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Fonts: elegant serif + modern sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #FCF9F5;
+      font-family: 'Inter', sans-serif;
+      color: #2A2418;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EBE3D6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B48C48;
+      border-radius: 6px;
+    }
+
+    /* typography */
+    h1, h2, h3, .logo, .nav-links, .hero-sub, .order-btn, .card-btn {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #2C2416;
+      border-left: 5px solid #D4AF37;
+      padding-left: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    /* header & nav */
+    header {
+      background: #FFFFFFE6;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #F0E4D2;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #E8C468, #C9A03D);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    }
+    .logo-icon i {
+      font-size: 1.8rem;
+      color: #2F2416;
+    }
+    .logo-text {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #3A2C1C;
+    }
+    .logo-text span {
+      color: #C9A03D;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #3E3322;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #C9A03D;
+    }
+    .header-order {
+      background: #C9A03D;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      color: white !important;
+      font-weight: 600;
+    }
+    .header-order:hover {
+      background: #AF8730;
+      color: white !important;
+    }
+
+    /* hero section */
+    .hero {
+      padding: 5rem 0 4rem 0;
+      background: linear-gradient(120deg, #FCF8F0 0%, #F7EFE2 100%);
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-badge {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: #E9DFCF;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      color: #A67C2E;
+      font-weight: 600;
+    }
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin: 1rem 0 1rem;
+      line-height: 1.2;
+      color: #2A2010;
+    }
+    .hero-highlight {
+      color: #C9A03D;
+      border-bottom: 3px solid #EBC77C;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #4F4534;
+      max-width: 90%;
+      margin-bottom: 2rem;
+    }
+    .hero-btn-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #C9A03D;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 5px 12px rgba(201,160,61,0.3);
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .btn-primary:hover {
+      background: #B28A2E;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(180,130,50,0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #C9A03D;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border-radius: 50px;
+      color: #3E2F1C;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #C9A03D20;
+      border-color: #B48A2E;
+    }
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 40px;
+      box-shadow: 0 25px 40px -18px rgba(0,0,0,0.2);
+      background: #EFE3D3;
+    }
+    /* fallback image (jewelry design) */
+    .placeholder-jewel {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 32px;
+    }
+
+    /* collection grid */
+    .collection {
+      padding: 5rem 0;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .jewel-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+      border: 1px solid #F1E7DC;
+    }
+    .jewel-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px -12px rgba(80, 60, 30, 0.15);
+      border-color: #E9DBC9;
+    }
+    .card-img {
+      background: #F7F1E8;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.8rem;
+      color: #D4AF37;
+    }
+    .card-info {
+      padding: 1.6rem;
+    }
+    .card-info h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #C9A03D;
+      margin: 0.5rem 0;
+      letter-spacing: -0.3px;
+    }
+    .desc {
+      color: #6A5C48;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+    .card-btn {
+      background: none;
+      border: 1px solid #D4AF37;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #4A3B26;
+      width: 100%;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .card-btn:hover {
+      background: #C9A03D;
+      color: white;
+      border-color: #C9A03D;
+    }
+
+    /* featured / special design section */
+    .featured {
+      background: #FDF9F2;
+      padding: 5rem 0;
+    }
+    .showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+    .showcase-text {
+      flex: 1;
+    }
+    .showcase-text h3 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .showcase-text p {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 2rem;
+      color: #5C4E38;
+    }
+    .showcase-img {
+      flex: 1;
+      background: #EADFCB;
+      border-radius: 36px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .showcase-img i {
+      font-size: 9rem;
+      color: #C9A03D;
+      filter: drop-shadow(2px 6px 12px rgba(0,0,0,0.1));
+    }
+
+    /* order section CTA */
+    .order-cta {
+      padding: 5rem 0;
+      text-align: center;
+      background: linear-gradient(145deg, #FFF7ED, #FEF2E2);
+      border-radius: 60px 60px 0 0;
+      margin-top: 2rem;
+    }
+    .order-card {
+      background: white;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      border-radius: 48px;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.05);
+      border: 1px solid #F0E1CF;
+    }
+    .order-card h2 {
+      border-left: none;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .order-card p {
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      color: #6C5D46;
+    }
+    .order-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .big-order-btn {
+      background: #C9A03D;
+      padding: 1rem 2.8rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border-radius: 60px;
+      border: none;
+      color: white;
+      font-family: 'Cormorant Garamond', serif;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+    .big-order-btn:hover {
+      background: #A77F2C;
+      transform: scale(1.02);
+    }
+    .secondary-order {
+      background: transparent;
+      border: 2px solid #C9A03D;
+      color: #4A3920;
+    }
+    .secondary-order:hover {
+      background: #C9A03D10;
+    }
+
+    /* footer */
+    footer {
+      background: #221F18;
+      color: #DCD2C0;
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+    .social i {
+      font-size: 1.4rem;
+      margin: 0 10px;
+      color: #CFB77A;
+      transition: 0.2s;
+    }
+    .social i:hover {
+      color: #E9CD8E;
+    }
+
+    /* modal (order form popup) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #FFFFFF;
+      max-width: 480px;
+      width: 90%;
+      padding: 2rem;
+      border-radius: 48px;
+      position: relative;
+      font-family: 'Inter', sans-serif;
+      animation: fadeUp 0.3s;
+    }
+    @keyframes fadeUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-content h3 {
+      font-size: 1.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 0.5rem;
+    }
+    .modal-content input, .modal-content select, .modal-content textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #E4D8CA;
+      border-radius: 30px;
+      font-family: inherit;
+      background: #FEFBF7;
+    }
+    .modal-content button {
+      background: #C9A03D;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-top: 10px;
+      cursor: pointer;
+      color: white;
+    }
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #8B7A60;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2A2418;
+      color: #E9D6B5;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      z-index: 1100;
+      display: none;
+      font-family: monospace;
+      letter-spacing: 0.5px;
+    }
+    @media (max-width: 780px) {
+      .navbar { flex-direction: column; gap: 15px; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+      .hero-content h1 { font-size: 2.6rem; }
+      .hero-desc { max-width: 100%; }
+      h2 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <i class="fas fa-gem"></i>
+      </div>
+      <div class="logo-text">SHEIKH <span>JEWELLERS</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#collection">Collections</a></li>
+      <li><a href="#design">Designs</a></li>
+      <li><a href="#order-now" class="header-order">Order Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-sparkle"></i> Since 1982</span>
+        <h1>Timeless Elegance,<br> <span class="hero-highlight">Crafted to Perfection</span></h1>
+        <p class="hero-desc">Discover the legacy of Sheikh Jewellers — where tradition meets modern artistry. Each piece tells a story of passion, precision, and pure beauty.</p>
+        <div class="hero-btn-group">
+          <button class="btn-primary" id="heroOrderBtn"><i class="fas fa-shopping-cart"></i> Order Now</button>
+          <button class="btn-outline" id="exploreBtn">Explore Collection →</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- elegant jewel representation: a diamond ring illustration (fontawesome + decorative) -->
+        <div class="placeholder-jewel" style="background: linear-gradient(135deg, #F6EFE2, #F3E8DA); border-radius: 48px; padding: 20px;">
+          <i class="fas fa-ring" style="font-size: 10rem; color: #D4AF37; text-shadow: 2px 5px 12px rgba(0,0,0,0.1);"></i>
+          <p style="margin-top: 12px; font-weight: 500;">✨ Signature Crown Diamond ✨</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection Section (normal jewellery design) -->
+  <section id="collection" class="collection container">
+    <h2><i class="fas fa-gem" style="margin-right: 10px;"></i> Our Signature Collection</h2>
+    <div class="card-grid">
+      <div class="jewel-card">
+        <div class="card-img"><i class="fas fa-gem fa-4x"></i></div>
+        <div class="card-info">
+          <h3>Royal Diamond Necklace</h3>
+          <div class="price">$2,850</div>
+          <p class="desc">Handcrafted with VS clarity diamonds, 18k gold setting. Perfect for weddings & galas.</p>
+          <button class="card-btn order-item" data-item="Royal Diamond Necklace">Order this piece</button>
+        </div>
+      </div>
+      <div class="jewel-card">
+        <div class="card-img"><i class="fas fa-ring fa-4x"></i></div>
+        <div class="card-info">
+          <h3>Celestial Halo Ring</h3>
+          <div class="price">$1,290</div>
+          <p class="desc">A modern classic with a shimmering halo of natural diamonds, platinum finish.</p>
+          <button class="card-btn order-item" data-item="Celestial Halo Ring">Order this piece</button>
+        </div>
+      </div>
+      <div class="jewel-card">
+        <div class="card-img"><i class="fas fa-ear-waves fa-4x"></i></div>
+        <div class="card-info">
+          <h3>Pearl & Gold Earrings</h3>
+          <div class="price">$890</div>
+          <p class="desc">Freshwater pearls with 14k gold hooks, everyday luxury and timeless charm.</p>
+          <button class="card-btn order-item" data-item="Pearl & Gold Earrings">Order this piece</button>
+        </div>
+      </div>
+      <div class="jewel-card">
+        <div class="card-img"><i class="fas fa-clock fa-4x"></i></div>
+        <div class="card-info">
+          <h3>Emperor Bangle Set</h3>
+          <div class="price">$1,980</div>
+          <p class="desc">Intricate meenakari work with emeralds and rubies. A true heirloom piece.</p>
+          <button class="card-btn order-item" data-item="Emperor Bangle Set">Order this piece</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Design Section (Normal jewellery design highlight) -->
+  <section id="design" class="featured">
+    <div class="container showcase">
+      <div class="showcase-text">
+        <h3><i class="fas fa-crown"></i> The “Noor” Heritage Collection</h3>
+        <p>Inspired by Mughal elegance and modern minimalism, each Noor piece is hand-engraved by master artisans. Adorn yourself with pure 22k gold, Zambian emeralds, and the finest craftsmanship. Available in limited edition.</p>
+        <button class="btn-primary" id="designOrderBtn">Order Noor Collection →</button>
+      </div>
+      <div class="showcase-img">
+        <i class="fas fa-gem"></i>
+        <i class="fas fa-hand-sparkles" style="font-size: 5rem; margin-left: 10px;"></i>
+        <p style="margin-top: 12px;">✨ Exclusive Design ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Order CTA section -->
+  <section id="order-now" class="order-cta">
+    <div class="order-card">
+      <h2>Begin Your Legacy</h2>
+      <p>Place a bespoke order or request any jewellery piece from our catalog. Our team will assist with sizing, customization, and worldwide delivery.</p>
+      <div class="order-buttons">
+        <button class="big-order-btn" id="ctaOrderBtn"><i class="fas fa-gift"></i> Order Now</button>
+        <button class="big-order-btn secondary-order" id="consultBtn"><i class="fas fa-headset"></i> Consultation</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <p>© 2025 Sheikh Jewellers — Timeless Craftsmanship</p>
+    <div class="social">
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-pinterest"></i>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal for order form -->
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h3>Order Your Treasure</h3>
+    <p style="margin-bottom: 16px;">Fill details & we'll get back to you within 24h.</p>
+    <form id="orderForm">
+      <input type="text" id="fullName" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <select id="productInterest">
+        <option value="Royal Diamond Necklace">Royal Diamond Necklace</option>
+        <option value="Celestial Halo Ring">Celestial Halo Ring</option>
+        <option value="Pearl & Gold Earrings">Pearl & Gold Earrings</option>
+        <option value="Emperor Bangle Set">Emperor Bangle Set</option>
+        <option value="Noor Heritage Collection">Noor Heritage Collection</option>
+        <option value="Custom Design">Custom Design / Inquiry</option>
+      </select>
+      <textarea rows="2" placeholder="Special requests, ring size, or design notes..."></textarea>
+      <button type="submit">Place Order Request</button>
+    </form>
+  </div>
+</div>
+
+<div id="toastMsg" class="toast-msg">✨ Order request received! Our jeweler will reach out shortly.</div>
+
+<script>
+  // Modal handling + order button triggers
+  const modal = document.getElementById('orderModal');
+  const closeModalBtn = document.querySelector('.close-modal');
+  const toast = document.getElementById('toastMsg');
+
+  function openModalWithProduct(product = null) {
+    if (product) {
+      const selectEl = document.getElementById('productInterest');
+      if (selectEl) {
+        for (let i = 0; i < selectEl.options.length; i++) {
+          if (selectEl.options[i].value === product || selectEl.options[i].text === product) {
+            selectEl.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+    modal.style.display = 'flex';
+  }
+
+  function closeModal() {
+    modal.style.display = 'none';
+  }
+
+  function showToastMessage() {
+    toast.style.display = 'block';
+    setTimeout(() => {
+      toast.style.display = 'none';
+    }, 3000);
+  }
+
+  // attach event to all order buttons
+  const allOrderItemBtns = document.querySelectorAll('.order-item');
+  allOrderItemBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const itemName = btn.getAttribute('data-item');
+      openModalWithProduct(itemName);
+    });
+  });
+
+  const heroOrder = document.getElementById('heroOrderBtn');
+  const exploreBtn = document.getElementById('exploreBtn');
+  const designOrder = document.getElementById('designOrderBtn');
+  const ctaOrder = document.getElementById('ctaOrderBtn');
+  const consultBtn = document.getElementById('consultBtn');
+
+  if (heroOrder) heroOrder.addEventListener('click', () => openModalWithProduct(null));
+  if (designOrder) designOrder.addEventListener('click', () => openModalWithProduct('Noor Heritage Collection'));
+  if (ctaOrder) ctaOrder.addEventListener('click', () => openModalWithProduct(null));
+  if (consultBtn) consultBtn.addEventListener('click', () => openModalWithProduct('Custom Design / Inquiry'));
+
+  // explore button scroll to collection
+  if (exploreBtn) {
+    exploreBtn.addEventListener('click', () => {
+      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // close modal
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // form submit handler
+  const form = document.getElementById('orderForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      if (!name) {
+        alert("Please enter your name.");
+        return;
+      }
+      // simple success simulation
+      closeModal();
+      showToastMessage();
+      form.reset(); // optional reset
+    });
+  }
+
+  // smooth scroll for nav links
+  document.querySelectorAll('.nav-links a, .header-order').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if (hash && hash !== "#" && hash.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      } else if (hash === "#order-now" || this.classList.contains('header-order')) {
+        e.preventDefault();
+        const orderSection = document.getElementById('order-now');
+        if (orderSection) orderSection.scrollIntoView({ behavior: 'smooth' });
+      } else if (hash === "#") {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
